@@ -1,0 +1,12 @@
+sudo modprobe can
+sudo modprobe can_raw
+sudo modprobe vcan
+sudo ip link add dev vcan0 type vcan
+sudo ip link set up vcan0
+ip -details link show can0
+ip -details link show vcan0
+
+sudo ip link set can0 type can bitrate 500000
+sudo ip link set up can0
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/home/fy/ros2Project/src/ctrl_ros2/third_party/mujoco/lin_x64
+ros2 topic pub -1 /desired_pose geometry_msgs/Pose '{position: {x: 0, y: 0, z: 0.4}, orientation: {x: 0.0, y: 0.0, z: 0.0, w: 1.0}}'

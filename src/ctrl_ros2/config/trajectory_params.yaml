@@ -1,0 +1,7 @@
+mujoco_ros2_node:
+  ros__parameters:
+    trajectory.duration: 5.0
+    trajectory.order: 5
+    
+    controller.Kp: [20, 20, 20, 10, 10, 10] 
+    controller.Kd: [5, 5, 5, 2, 2, 2]  

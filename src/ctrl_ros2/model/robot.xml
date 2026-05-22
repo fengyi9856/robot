@@ -1,0 +1,112 @@
+<mujoco model="rm_65_description">
+  <compiler angle="radian" meshdir="rm_description/meshes/rm_65_arm/"/>
+    <!-- <option timestep="0.001"  tolerance="1e-10" solver="Newton" jacobian="dense" cone="pyramidal" gravity="0 0 -9.81">  integrator="RK4"  iteration="50" -->
+        <!-- <flag contact="enable" energy="enable"/> -->
+    <!-- </option> -->
+    <!-- <size njmax="500" nconmax="1000" />   -->
+    <default>
+        <joint damping="1" />
+    </default>
+  <asset>
+    <mesh name="base_link" content_type="model/stl" file="base_link.STL"/>
+    <mesh name="link1" content_type="model/stl" file="link1.STL"/>
+    <mesh name="link2" content_type="model/stl" file="link2.STL"/>
+    <mesh name="link3" content_type="model/stl" file="link3.STL"/>
+    <mesh name="link4" content_type="model/stl" file="link4.STL"/>
+    <mesh name="link5" content_type="model/stl" file="link5.STL"/>
+    <mesh name="link6" content_type="model/stl" file="link6.STL"/>
+    <mesh name="gripper_base" content_type="model/stl" file="grasp_base.stl"/>
+    <mesh name="finger_L" content_type="model/stl" file="grasp_L.stl"/>
+    <mesh name="finger_R" content_type="model/stl" file="grasp_R.stl"/>
+  </asset>
+
+  <worldbody>
+    <body name="base_link" pos="0 0 0">
+      <inertial pos="0 0 0" mass="0.841070778135659" diaginertia="0.0017261110801622 0.00170987405835604 0.000904023422915791"/>
+      <geom type="mesh" mesh="base_link" rgba="1 1 1 1" contype="0" conaffinity="0"/>
+      <body name="Link1" pos="0 0 0.12">
+        <inertial pos="1.22263e-08 0.021108 -0.0251854" quat="0.988851 -0.148906 -2.80074e-05 -0.000243475" mass="0.593563" diaginertia="0.00126614 0.00124677 0.000496264"/>
+        <joint name="joint1" pos="0 0 0" axis="0 0 1" limited="true"  range="-3.1 3.1" type="hinge" />
+        <geom type="mesh" rgba="1 1 1 1" mesh="link1"/>
+        <body name="Link2" quat="0.499998 0.5 -0.5 0.500002">
+          <inertial pos="0.152256 4.75384e-07 -0.0062026" quat="1.2834e-05 0.785787 1.90512e-05 0.618497" mass="0.864175" diaginertia="0.00735632 0.00733754 0.000513875"/>
+          <joint name="joint2" pos="0 0 0" axis="0 0 1" limited="true"  range="-2.268 2.268" type="hinge" />
+          <geom type="mesh" rgba="1 1 1 1" mesh="link2"/>
+          <body name="Link3" pos="0.256 0 0" quat="0.707105 0 0 0.707108">
+            <inertial pos="5.05313e-06 -0.0595926 0.0105691" quat="0.424678 0.56496 -0.565554 0.424992" mass="0.289634" diaginertia="0.00065604 0.000637371 0.000114622"/>
+            <joint name="joint3" pos="0 0 0" axis="0 0 1" limited="true"  range="-2.355 2.355" type="hinge" />
+            <geom type="mesh" rgba="1 1 1 1" mesh="link3"/>
+            <body name="Link4" pos="0 -0.21 0" quat="0.707105 0.707108 0 0">
+              <inertial pos="1.15517e-06 -0.0180424 -0.0215395" quat="0.990405 0.138195 -7.01319e-06 0.000110532" mass="0.23942" diaginertia="0.000285939 0.000275318 0.000107298"/>
+              <joint name="joint4" pos="0 0 0" axis="0 0 1" limited="true"  range="-3.1 3.1" type="hinge" />
+              <geom type="mesh" rgba="1 1 1 1" mesh="link4"/>
+              <body name="Link5" quat="0.707105 -0.707108 0 0">
+                <inertial pos="3.19795e-06 -0.0593808 0.00736804" quat="0.419765 0.568659 -0.5692 0.420041" mass="0.2188" diaginertia="0.000358615 0.00035054 8.07958e-05"/>
+                <joint name="joint5" pos="0 0 0" axis="0 0 1" limited="true"  range="-2.233 2.233" type="hinge" />
+                <geom type="mesh" rgba="1 1 1 1" mesh="link5"/>
+                <body name="Link6" pos="0 -0.144 0" quat="0.707105 0.707108 0 0">
+                  <inertial pos="0.000714235 -0.000396719 -0.0126724" quat="0.613063 0.350717 -0.614301 0.351831" mass="0.0649018" diaginertia="3.17886e-05 2.10548e-05 1.80205e-05"/>
+                  <joint name="joint6" pos="0 0 0" axis="0 0 1" limited="true"  range="-6.28 6.28" type="hinge" />
+                  <geom type="mesh" rgba="1 1 1 1" mesh="link6"/>
+                  <body name="gripper_base"
+                        pos="0 0 0.005"
+                        quat="0 0 0 1 ">
+                    <!-- <inertial pos="0.0 0.0 0.0" quat="0.0 0.0 0.0 1.0" mass="0.0" diaginertia="0 0 0"/> -->
+                    <geom type="mesh" mesh="gripper_base" rgba="1 1 1 1" density="1e-6"/>
+                    <body name="left_finger" pos="0 0 0" quat="0 0 0 1">
+                      <!-- <inertial pos="0.0 0.0 0.0" quat="0.0 0.0 0.0 1.0" mass="0.000000001" diaginertia="0 0 0"/> -->
+                      <joint name="gripper_joint"
+                             type="hinge"
+                             axis="1 0 0"
+                             range="0 0.8"/>
+                      <geom type="mesh" mesh="finger_L"
+                            friction="1.5 0.1 0.1" rgba="1 1 1 1" density="1e-6"/>
+                    </body>
+                    <body name="right_finger" pos="0 0 0" quat="0 0 0 1">
+                      <!-- <inertial pos="0.0 0.0 0.0" quat="0.0 0.0 0.0 1.0" mass="0.000000001" diaginertia="0 0 0"/> -->
+                      <joint name="gripper_joint_r"
+                             type="hinge"
+                             axis="-1 0 0"
+                             range="-0.8 0"/>
+                      <geom type="mesh" mesh="finger_R"
+                            friction="1.5 0.1 0.1" rgba="1 1 1 1" density="1e-6"/>
+                    </body>
+                  </body>
+                </body>   
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <contact>
+    <exclude body1="base_link" body2="Link1"/>
+    <exclude body1="Link1" body2="Link2"/>
+    <exclude body1="Link2" body2="Link3"/>
+    <exclude body1="Link3" body2="Link4"/>
+    <exclude body1="Link4" body2="Link5"/>
+    <exclude body1="Link5" body2="Link6"/>
+    <exclude body1="Link5" body2="Link6"/>
+    <!-- <exclude body1="gripper_base" body2="left_finger"/>
+    <exclude body1="gripper_base" body2="right_finger"/>
+    <exclude body1="Link6" body2="gripper_base"/> -->
+
+  </contact>
+
+  <equality>
+    <joint joint1="gripper_joint"
+           joint2="gripper_joint_r"
+           polycoef="0 1 0 0 0"/>
+  </equality>
+  <actuator>
+    <motor joint="joint1" ctrllimited="true" ctrlrange="-60 60"/>
+    <motor joint="joint2" ctrllimited="true" ctrlrange="-60 60"/>
+    <motor joint="joint3" ctrllimited="true" ctrlrange="-30 30"/>
+    <motor joint="joint4" ctrllimited="true" ctrlrange="-10 10"/>
+    <motor joint="joint5" ctrllimited="true" ctrlrange="-10 10"/>
+    <motor joint="joint6" ctrllimited="true" ctrlrange="-10 10"/>
+    <!-- <position joint="gripper_joint" kp="200"/> -->
+  </actuator>
+</mujoco>
